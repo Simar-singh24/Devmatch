@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hackfinder-production
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build && cd backend && npm install
+    startCommand: cd backend && node server.js
+    disk:
+      name: hackfinder-db-storage
+      mountPath: /opt/render/project/src/backend
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        value: hackfinder_pro_production_secret_key
