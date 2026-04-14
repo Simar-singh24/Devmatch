@@ -313,3 +313,23 @@ canvas {
     opacity: 0.8;
   }
 }
+
+/* Scroll Frame Animation loader */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dash-anim {
+  0% { stroke-dashoffset: 226; }
+  50% { stroke-dashoffset: 60; }
+  100% { stroke-dashoffset: 226; }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
+}
+
+.animate-dash circle {
+  animation: dash-anim 1.5s ease-in-out infinite;
+}
