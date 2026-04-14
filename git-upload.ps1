@@ -1,6 +1,7 @@
 git init
-git remote add origin https://github.com/Panshul-cse/HACKELITE.git
-git checkout -b Panshul
+git remote remove origin 2>$null
+git remote add origin https://github.com/Simar-singh24/gaming-ui.git
+git checkout -b main
 
 git add package.json
 git commit -m "Initialize project dependencies and build scripts"
@@ -45,4 +46,4 @@ git commit -m "Implement reusable front-end components"
 git add .
 git commit -m "Finalize project architecture and remaining assets"
 
-git push -u origin Panshul --force
+git push -u origin main --force
