@@ -24,11 +24,11 @@ const FloatingImage = () => {
     const rotateY = ((xPos - centerX) / centerX) * 10;
 
     gsap.to(element, {
-      duration: 0.3,
+      duration: 0.8,
       rotateX,
       rotateY,
-      transformPerspective: 500,
-      ease: "power1.inOut",
+      transformPerspective: 800,
+      ease: "power3.out",
     });
   };
 
@@ -37,10 +37,10 @@ const FloatingImage = () => {
 
     if (element) {
       gsap.to(element, {
-        duration: 0.3,
+        duration: 1.2,
         rotateX: 0,
         rotateY: 0,
-        ease: "power1.inOut",
+        ease: "elastic.out(1, 0.5)",
       });
     }
   };
@@ -59,8 +59,10 @@ const FloatingImage = () => {
           />
 
           <div className="story-img-container">
-            <div className="story-img-mask">
-              <div className="story-img-content">
+            <div className="story-img-mask relative">
+              {/* Premium 8K Glow behind the image */}
+              <div className="absolute inset-0 bg-violet-600/30 blur-[100px] rounded-full scale-110 pointer-events-none animate-pulse mix-blend-screen" />
+              <div className="story-img-content relative z-10 w-full h-full flex justify-center items-center">
                 <img
                   ref={frameRef}
                   onMouseMove={handleMouseMove}
@@ -69,7 +71,8 @@ const FloatingImage = () => {
                   onMouseEnter={handleMouseLeave}
                   src="/img/entrance.webp"
                   alt="entrance.webp"
-                  className="object-contain"
+                  className="object-contain transition-all duration-[1500ms] hover:scale-110 hover:contrast-[1.2] hover:saturate-150 hover:brightness-110 drop-shadow-[0_0_60px_rgba(255,255,255,0.2)] w-full h-full"
+                  style={{ willChange: 'transform, filter' }}
                 />
               </div>
             </div>
