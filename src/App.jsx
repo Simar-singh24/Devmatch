@@ -11,6 +11,7 @@ import DashboardPage from './pages/DashboardPage';
 import GitHubAnalysisPage from './pages/GitHubAnalysisPage';
 import Footer from './components/Footer';
 import SplineBackground from './components/SplineBackground';
+import OriginalAwardPage from './pages/OriginalAwardPage';
 
 function App() {
   return (
@@ -21,15 +22,16 @@ function App() {
           <HackNavBar />
           <div className="relative z-10 w-full">
             <Routes>
-            <Route path="/" element={<HeroPage />} />
-            <Route path="/people" element={<PeoplePage />} />
-            <Route path="/teams" element={<TeamsPage />} />
-            <Route path="/hackathons" element={<HackathonsPage />} />
-            <Route path="/login" element={<AuthPage mode="login" />} />
-            <Route path="/signup" element={<AuthPage mode="signup" />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/github-analysis" element={<GitHubAnalysisPage />} />
-          </Routes>
+              <Route path="/" element={<HeroPage />} />
+              <Route path="/award" element={<OriginalAwardPage />} />
+              <Route path="/people" element={<PeoplePage />} />
+              <Route path="/teams" element={<TeamsPage />} />
+              <Route path="/hackathons" element={<HackathonsPage />} />
+              <Route path="/login" element={<AuthPage mode="login" />} />
+              <Route path="/signup" element={<AuthPage mode="signup" />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/github-analysis" element={<GitHubAnalysisPage />} />
+            </Routes>
           </div>
           <Footer />
           <Toaster

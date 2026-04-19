@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { API_BASE } from '../context/AuthContext';
 import { useAuth } from '../context/AuthContext';
-import { FiSearch, FiFilter, FiCalendar, FiMapPin, FiUsers, FiAward, FiExternalLink, FiZap } from 'react-icons/fi';
-import CSSBackground from '../components/CSSBackground';
-// Spline removed
+import { FiSearch, FiCalendar, FiMapPin, FiUsers, FiAward, FiExternalLink, FiZap } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const THEMES = ['AI', 'Blockchain', 'Web3', 'HealthTech', 'FinTech', 'EdTech', 'CleanTech', 'Gaming', 'Cybersecurity', 'IoT'];
@@ -159,7 +156,9 @@ const HackathonsPage = () => {
     try {
       const res = await axios.get(`${API_BASE}/hackathons/recommend/${user.id}`);
       setRecommended(res.data.slice(0, 3));
-    } catch {}
+    } catch (err) {
+      console.error("Failed to fetch recommended:", err);
+    }
   };
 
   const displayedHackathons = showRecommended && recommended.length > 0 ? recommended : hackathons;
