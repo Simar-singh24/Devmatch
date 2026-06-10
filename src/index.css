@@ -333,3 +333,54 @@ canvas {
 .animate-dash circle {
   animation: dash-anim 1.5s ease-in-out infinite;
 }
+
+/* ============================================ */
+/* Storyline Card Styles                        */
+/* ============================================ */
+
+.storyline-card {
+  transition: opacity 0.05s linear, transform 0.05s linear;
+}
+
+.storyline-card-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated shimmer border effect */
+.storyline-card-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.3) 0%,
+    rgba(6, 182, 212, 0.15) 50%,
+    rgba(124, 58, 237, 0.1) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Responsive adjustments for storyline cards */
+@media (max-width: 640px) {
+  .storyline-card {
+    max-width: calc(100vw - 3rem) !important;
+  }
+
+  .storyline-card-inner {
+    backdrop-filter: blur(16px);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .storyline-card {
+    max-width: 420px !important;
+  }
+}
