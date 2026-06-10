@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/all';
 import { TiLocationArrow } from 'react-icons/ti';
-import { FiCode, FiUsers, FiZap, FiSearch, FiArrowRight } from 'react-icons/fi';
+import { FiCode, FiUsers, FiZap, FiSearch, FiArrowRight, FiGlobe, FiCpu, FiAward } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa';
 import Button from '../components/Button';
 import ScrollFrameAnimation from '../components/ScrollFrameAnimation';
@@ -15,6 +15,43 @@ import axios from 'axios';
 import { API_BASE } from '../context/AuthContext';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Storyline chapters — content cards that appear/disappear synced with animation frames
+const storylineChapters = [
+  {
+    startFrame: 16,
+    endFrame: 33,
+    step: '01',
+    label: 'Discover',
+    title: 'Discover Hackathons',
+    description: 'Browse 100+ curated hackathons matched to your skills. AI-powered recommendations surface the best opportunities for your expertise.',
+    position: 'left',
+    icon: FiGlobe,
+    highlight: { value: '100+', label: 'Active Hackathons' },
+  },
+  {
+    startFrame: 36,
+    endFrame: 54,
+    step: '02',
+    label: 'Analyze',
+    title: 'AI-Powered Matching',
+    description: 'Our engine deep-analyzes your GitHub repos — languages, frameworks, commit patterns — and maps your skills to the perfect team roles.',
+    position: 'right',
+    icon: FiCpu,
+    highlight: { value: '98%', label: 'Match Accuracy' },
+  },
+  {
+    startFrame: 57,
+    endFrame: 76,
+    step: '03',
+    label: 'Collaborate',
+    title: 'Build & Win Together',
+    description: 'Form your dream team with complementary skills, collaborate in real-time, and ship projects that win. Your next big break starts here.',
+    position: 'left',
+    icon: FiAward,
+    highlight: { value: '5,000+', label: 'Teams Formed' },
+  },
+];
 
 // Stats counter component
 const StatCard = ({ value, label, icon: Icon, color }) => {
@@ -306,7 +343,7 @@ const HeroPage = () => {
       {/* HERO — 3D SCROLL FRAME ANIMATION */}
       {/* ======================== */}
       <div className="scroll-frame-section">
-        <ScrollFrameAnimation>
+        <ScrollFrameAnimation chapters={storylineChapters}>
           {/* Hero text content — rendered inside the sticky frame */}
           <div className="flex h-full w-full items-center">
             <div className="mt-8 px-5 sm:px-10 md:px-16 max-w-3xl">
